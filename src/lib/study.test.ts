@@ -32,13 +32,13 @@ describe("quaderno", () => {
       Array.from({ length: 99 }, (_, index) => index + 1),
     );
     expect(questions[0]?.options.find((option) => option.id === questions[0]?.correctOptionId)?.text).toContain(
-      "strumenti aziendali",
+      "modelli aziendalistici",
     );
     expect(questions[64]?.options.find((option) => option.id === questions[64]?.correctOptionId)?.text).toBe(
-      "Agli indigenti.",
+      "La gratuità delle cure è condizionata dalla sussistenza di una condizione di indigenza dell'individuo.",
     );
     expect(questions[98]?.options.find((option) => option.id === questions[98]?.correctOptionId)?.text).toBe(
-      "Assicurazione volontaria, assicurazione sociale di malattia, Servizio sanitario nazionale.",
+      "Tre modelli di tutela: il modello di assicurazione volontaria, il modello di assicurazione sociale e il modello del servizio sanitario nazionale.",
     );
   });
 
