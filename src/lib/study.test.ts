@@ -42,6 +42,18 @@ describe("quaderno", () => {
     );
   });
 
+  it("estrae 30 quesiti distinti per la simulazione casuale", () => {
+    const session = buildSession(
+      questions,
+      [],
+      { mode: "simulation", count: 30, order: "random" },
+      mulberry32(7),
+    );
+    expect(session.mode).toBe("simulation");
+    expect(session.questionIds).toHaveLength(30);
+    expect(new Set(session.questionIds).size).toBe(30);
+  });
+
   it("corregge per ID anche se la risposta giusta cambia lettera", () => {
     const letters = new Set<string>();
     const session = buildSession(

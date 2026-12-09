@@ -6,7 +6,7 @@ export const LETTERS = ["A", "B", "C", "D"] as const;
 
 export type Mode = "practice" | "simulation" | "review";
 export type OrderMode = "original" | "random";
-export type CountChoice = 10 | 20 | 99;
+export type CountChoice = 10 | 20 | 30 | 99;
 
 export type Session = {
   id: string;

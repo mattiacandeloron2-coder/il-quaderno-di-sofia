@@ -83,6 +83,7 @@ export default function App() {
               onResume={() => setStore((current) => ({ ...current, view: { name: "quiz" } }))}
               onStart={() => setStore((current) => ({ ...current, view: { name: "setup", mode: "practice" } }))}
               onSetup={(mode: Mode) => setStore((current) => ({ ...current, view: { name: "setup", mode } }))}
+              onThirty={() => requestStart({ mode: "simulation", count: 30, order: "random" })}
               onReview={() => requestStart({ mode: "review", count: 99, order: "original" })}
               onResult={() => setStore((current) => ({ ...current, view: { name: "result" } }))}
             />

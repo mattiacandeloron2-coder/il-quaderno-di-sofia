@@ -62,6 +62,7 @@ export function HomeScreen({
   onResume,
   onStart,
   onSetup,
+  onThirty,
   onReview,
   onResult,
 }: {
@@ -69,6 +70,7 @@ export function HomeScreen({
   onResume: () => void;
   onStart: () => void;
   onSetup: (mode: Mode) => void;
+  onThirty: () => void;
   onReview: () => void;
   onResult: () => void;
 }) {
@@ -108,6 +110,11 @@ export function HomeScreen({
             <span className="path-title">Simulazione</span>
             <span className="path-action">Apri</span>
             <span className="path-note">Puoi tornare indietro e cambiare risposta. Le soluzioni compaiono dopo la consegna.</span>
+          </button>
+          <button type="button" className="path" onClick={onThirty}>
+            <span className="path-title">Simulazione da 30</span>
+            <span className="path-action">Apri</span>
+            <span className="path-note">30 quesiti estratti a caso. Le soluzioni compaiono dopo la consegna.</span>
           </button>
           {store.mistakes.length > 0 ? (
             <button type="button" className="path" onClick={onReview}>
@@ -211,6 +218,7 @@ export function SetupScreen({
             [
               [10, "10"],
               [20, "20"],
+              [30, "30"],
               [99, "Tutte le 99"],
             ] as const
           ).map(([value, label]) => (
